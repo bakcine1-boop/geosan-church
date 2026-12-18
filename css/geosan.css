@@ -291,3 +291,24 @@ footer a{text-decoration:none;border-bottom:1px solid rgba(255,255,255,.15)}
   .tree text.cap{font-size:16px}
 }
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}}
+
+/* 2026-12-18 검수: 모바일 도식 글자 12px 이상, 첫 화면 광장 라벨 겹침 제거 */
+.plan-map svg.m{display:none}
+.plan-map svg.m .cap{font-size:12.6px}
+.plan-map svg.d text{font-size:17px}
+.plan-map svg.d .bd.main text{font-size:19px}
+.plan-map svg.d .pit-t{font-size:18px}
+.plan-map svg.d .cap{font-size:15px}
+.tree text.s{font-size:14.5px}
+.tree text.cap{font-size:14.5px}
+.brand em,.brand small{font-size:12px}
+.pit-label{font-size:12px}
+@media (max-width:760px){
+  .plan-map svg.d{display:none}
+  .plan-map svg.m{display:block}
+  .pit-label{display:none}
+  .tree text.y{font-size:24px}
+  .tree text.s{font-size:23px}
+  .tree text.cap{font-size:23px}
+  .tree text.root{font-size:26px}
+}
