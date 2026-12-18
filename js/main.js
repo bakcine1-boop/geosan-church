@@ -66,6 +66,17 @@
   };
   if (himg.complete) place(); else himg.addEventListener('load', place);
   addEventListener('resize', place);
-  const lbl = $('#ddLbl');
-  if (lbl) { const n = new Date().getFullYear() - 1910; if (n < 120) lbl.textContent = `1910년 기도회로부터 120년. 지금은 ${n}년째입니다.`; }
+  const ddN = $('#ddN');
+  if (ddN) { const n = new Date().getFullYear() - 1910; ddN.textContent = n; }
+  /* 2030. 4. 7.(4월 첫 주일)까지 남은 주일 수, 오늘이 주일이면 오늘 포함 */
+  const sun = $('#sun120');
+  if (sun) {
+    const t = new Date('2030-04-07T00:00:00+09:00').getTime();
+    const now = new Date(); const kst = new Date(now.getTime() + (now.getTimezoneOffset() + 540) * 60000);
+    const d0 = new Date(kst.getFullYear(), kst.getMonth(), kst.getDate());
+    const next = new Date(d0); next.setDate(d0.getDate() + ((7 - d0.getDay()) % 7));
+    const nextKst = Date.UTC(next.getFullYear(), next.getMonth(), next.getDate()) - 9 * 3600000;
+    const n = Math.floor((t - nextKst) / (7 * 86400000)) + 1;
+    sun.textContent = n > 0 ? n : 0;
+  }
 })();
